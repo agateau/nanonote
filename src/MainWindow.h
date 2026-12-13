@@ -51,6 +51,7 @@ private:
     void showSettingsDialog();
     void showSearchBar();
     void hideSearchBar();
+    void clearNotes();
 
     Settings* const mSettings;
     TextEdit* const mTextEdit;
@@ -65,6 +66,7 @@ private:
     QAction* const mSettingsAction;
     QAction* const mSearchAction;
     QAction* const mCloseSearchAction;
+    QAction* const mClearAction;
 
     QPointer<SettingsDialog> mSettingsDialog;
 

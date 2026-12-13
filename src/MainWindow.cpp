@@ -7,6 +7,7 @@
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QMenu>
+#include <QMessageBox>
 #include <QSaveFile>
 #include <QScreen>
 #include <QTimer>
@@ -41,6 +42,7 @@ MainWindowExtension::MainWindowExtension(MainWindow* window)
 
 void MainWindowExtension::aboutToShowContextMenu(QMenu* menu, const QPoint&) {
     menu->addAction(mWindow->mSearchAction);
+    menu->addAction(mWindow->mClearAction);
     menu->addSeparator();
     menu->addAction(mWindow->mSettingsAction);
 }
@@ -67,7 +69,8 @@ MainWindow::MainWindow(QWidget* parent)
         , mAlwaysOnTopAction(new QAction(this))
         , mSettingsAction(new QAction(this))
         , mSearchAction(new QAction(this))
-        , mCloseSearchAction(new QAction(this)) {
+        , mCloseSearchAction(new QAction(this))
+        , mClearAction(new QAction(this)) {
     setWindowTitle("Nanonote");
 
     setCentralWidget(mTextEdit);
@@ -147,11 +150,26 @@ void MainWindow::setupActions() {
     connect(mCloseSearchAction, &QAction::triggered, this, &MainWindow::hideSearchBar);
     addAction(mCloseSearchAction);
 
+    mClearAction->setText(tr("Clear..."));
+    connect(mClearAction, &QAction::triggered, this, &MainWindow::clearNotes);
+
     // Add the standard "quit" shortcut
     auto quitAction = new QAction(this);
     quitAction->setShortcut(QKeySequence::Quit);
     connect(quitAction, &QAction::triggered, QCoreApplication::instance(), &QCoreApplication::quit);
     addAction(quitAction);
+}
+
+void MainWindow::clearNotes() {
+    auto answer =
+        QMessageBox::question(this, tr("Clear"), tr("Do you really want to delete all the text?"));
+    if (answer != QMessageBox::Yes) {
+        return;
+    }
+    // Use a cursor rather than clear() so that Ctrl+Z can undo it
+    QTextCursor cursor(mTextEdit->document());
+    cursor.select(QTextCursor::Document);
+    cursor.removeSelectedText();
 }
 
 void MainWindow::loadNotes() {
