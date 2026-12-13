@@ -34,6 +34,18 @@
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Do you really want to delete all the text?</source>
+        <translation>Voulez-vous vraiment supprimer tout le texte ?</translation>
+    </message>
+    <message>
+        <source>Clear...</source>
+        <translation>Effacer...</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Effacer</translation>
+    </message>
+    <message>
         <location filename="../MainWindow.cpp" line="114"/>
         <source>Increase Font Size</source>
         <translation>Augmenter la taille du texte</translation>
